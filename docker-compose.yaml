@@ -1,0 +1,14 @@
+services:
+  love:
+    image: docker.wang1zhen.top/nginx:latest
+    ports:
+      - "10150:80"
+    volumes:
+      - type: bind
+        source: ./html
+        target: /usr/share/nginx/html
+        read_only: true
+        bind:
+          selinux: z
+    restart: unless-stopped
+    container_name: love

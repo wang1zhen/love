@@ -1,0 +1,107 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #fafafa; /* Instagram风格背景色 */
+    color: #262626;
+    overflow-x: hidden;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.title {
+    text-align: center;
+    font-size: 36px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    font-family: 'ZCOOL KuaiLe', cursive;
+    color: #0095f6; /* Instagram标志蓝色 */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.imageGallery {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 10px;
+    padding: 10px;
+    height: 40vh;
+    -webkit-overflow-scrolling: touch;
+    will-change: transform;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+}
+.imageGallery::-webkit-scrollbar {
+    display: none; /* Chrome/Safari/Opera */
+}
+
+.imageGallery img {
+    height: 100%;
+    width: auto;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease-in-out;
+    border: 1px solid #dbdbdb; /* Instagram图片边框 */
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.imageGallery img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.lightbox--visible {
+    display: flex;
+}
+
+.lightbox__image {
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.lightbox__close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 28px;
+    }
+    .imageGallery {
+        height: 30vh;
+    }
+    .imageGallery img {
+        max-width: none;
+        height: 100%; /* 确保图片填满容器高度 */
+    }
+}
