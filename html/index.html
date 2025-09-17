@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="郁心会的可爱瞬间图集，自动滚动浏览满满的心动时刻。">
+    <meta name="description" content="郁心会的可爱瞬间图集，随暖色渐变背景沉浸式体验 Masonry 照片墙。">
     <meta property="og:type" content="website">
     <meta property="og:title" content="郁心会天下第一可爱！">
     <meta property="og:description" content="沉浸式欣赏郁心会的可爱瞬间，随时随地都能被治愈。">
@@ -13,13 +13,16 @@
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="layout">
+    <div class="gradient"></div>
     <main>
-        <h1 class="title">郁心会天下第一可爱！</h1>
-        <div id="imageGalleryRow1" class="imageGallery" aria-live="polite"></div>
-        <div id="imageGalleryRow2" class="imageGallery" aria-live="polite"></div>
+        <header class="hero">
+            <h1 class="hero__title">郁心会天下第一可爱！</h1>
+        </header>
+        <section class="masonry" id="masonry" aria-label=""></section>
     </main>
-    <noscript>需要启用 JavaScript 才能观看自动滚动的图片画廊。</noscript>
+    <noscript>需要启用 JavaScript 才能加载 Masonry 照片墙与大图预览。</noscript>
     <script src="script.js"></script>
 </body>
+
 </html>
