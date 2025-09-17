@@ -1,6 +1,6 @@
 services:
   love:
-    image: caddy:latest
+    image: docker.wang1zhen.com/library/caddy:latest
     container_name: love
     ports:
       - "10150:80"
@@ -9,12 +9,8 @@ services:
         source: ./html
         target: /usr/share/caddy
         read_only: true
-        bind:
-          selinux: z
       - type: bind
         source: ./Caddyfile
         target: /etc/caddy/Caddyfile
         read_only: true
-        bind:
-          selinux: z
     restart: unless-stopped
