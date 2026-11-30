@@ -1,6 +1,13 @@
 :80 {
-    root * /usr/share/caddy
-    encode gzip zstd
-    try_files {path} {path}/ /index.html
-    file_server
+	root * /usr/share/caddy
+	encode zstd gzip
+
+	# 前端通过 JSON 目录列表读取图片，只对 /images/ 开放 browse
+	handle /images/ {
+		file_server browse
+	}
+
+	handle {
+		file_server
+	}
 }

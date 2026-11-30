@@ -1,40 +1,61 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="郁心会的可爱瞬间图集，随暖色渐变背景沉浸式体验 Masonry 照片墙。">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="郁心会天下第一可爱！">
-    <meta property="og:description" content="沉浸式欣赏郁心会的可爱瞬间，随时随地都能被治愈。">
-    <meta property="og:image" content="./images/image_1.webp">
-    <title>郁心会天下第一可爱！</title>
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
-    <link rel="icon" type="image/png" sizes="24x24" href="favicon-24.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
-    <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
-    <link rel="icon" type="image/png" sizes="128x128" href="favicon-128.png">
-    <link rel="icon" type="image/png" sizes="256x256" href="favicon-256.png">
-    <link rel="shortcut icon" href="favicon.ico">
-    <link rel="apple-touch-icon" href="favicon-256.png">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffd9e6">
+  <meta name="description" content="郁心会的可爱瞬间，横向无限滚动的照片墙。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="郁心会天下第一可爱！">
+  <meta property="og:description" content="沉浸式欣赏郁心会的可爱瞬间，随时随地都能被治愈。">
+  <meta property="og:image" content="images/image_1.webp">
+  <title>郁心会天下第一可爱！</title>
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" href="favicon-256.png" sizes="256x256">
+  <link rel="apple-touch-icon" href="favicon-256.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- text= 只下载标题用到的字形 -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&text=%E9%83%81%E5%BF%83%E4%BC%9A%E5%A4%A9%E4%B8%8B%E7%AC%AC%E4%B8%80%E5%8F%AF%E7%88%B1%EF%BC%81&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-<body class="layout">
-    <div class="gradient"></div>
-    <main>
-        <header class="hero">
-            <h1 class="hero__title">郁心会天下第一可爱！</h1>
-        </header>
-        <section class="masonry" id="masonry" aria-label=""></section>
-    </main>
-    <noscript>需要启用 JavaScript 才能加载 Masonry 照片墙与大图预览。</noscript>
-    <script src="script.js"></script>
-</body>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </div>
 
+  <header class="glass title">
+    <h1>郁心会天下第一可爱！</h1>
+  </header>
+
+  <main class="stage" id="stage" aria-label="照片墙">
+    <p class="glass notice" hidden>暂时没有照片</p>
+  </main>
+
+  <footer class="glass dock">
+    <button class="dock__btn" id="toggle" type="button" aria-pressed="false" aria-label="暂停滚动">
+      <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+      <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>
+    </button>
+    <span class="dock__hint">拖动浏览 · 点击放大</span>
+  </footer>
+
+  <dialog class="viewer" id="viewer" aria-label="大图预览">
+    <figure class="glass viewer__frame">
+      <img alt="">
+    </figure>
+    <button class="glass viewer__btn viewer__prev" type="button" data-step="-1" aria-label="上一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="glass viewer__btn viewer__next" type="button" data-step="1" aria-label="下一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <button class="glass viewer__btn viewer__close" type="button" aria-label="关闭">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </dialog>
+
+  <noscript><p class="glass notice">需要启用 JavaScript 才能浏览照片墙。</p></noscript>
+</body>
 </html>
