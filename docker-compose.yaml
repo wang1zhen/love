@@ -1,6 +1,6 @@
 services:
   love:
-    image: docker.wang1zhen.com/library/caddy:2.8.4
+    image: library/caddy:2.8.4
     container_name: love
     ports:
       - "10150:80"
