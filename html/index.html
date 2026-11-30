@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- text= 只下载标题用到的字形 -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&text=%E9%83%81%E5%BF%83%E4%BC%9A%E5%A4%A9%E4%B8%8B%E7%AC%AC%E4%B8%80%E5%8F%AF%E7%88%B1%EF%BC%81&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&text=%E9%83%81%E5%BF%83%E4%BC%9A%E5%A4%A9%E4%B8%8B%E7%AC%AC%E4%B8%80%E5%8F%AF%E7%88%B1%EF%BC%81&display=swap">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -33,25 +33,12 @@
     <p class="glass notice" hidden>暂时没有照片</p>
   </main>
 
-  <footer class="glass dock">
-    <button class="dock__btn" id="toggle" type="button" aria-pressed="false" aria-label="暂停滚动">
-      <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
-      <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>
-    </button>
-    <span class="dock__hint">拖动浏览 · 点击放大</span>
-  </footer>
 
   <dialog class="viewer" id="viewer" aria-label="大图预览">
     <figure class="glass viewer__frame">
       <img alt="">
     </figure>
-    <button class="glass viewer__btn viewer__prev" type="button" data-step="-1" aria-label="上一张">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-    </button>
-    <button class="glass viewer__btn viewer__next" type="button" data-step="1" aria-label="下一张">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-    </button>
-    <button class="glass viewer__btn viewer__close" type="button" aria-label="关闭">
+    <button class="glass viewer__close" type="button" aria-label="关闭">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </dialog>

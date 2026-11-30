@@ -12,6 +12,9 @@
   --glass-rim: rgba(255, 255, 255, 0.85);
   --glass-shade: rgba(70, 30, 80, 0.16);
   --card-fill: rgba(255, 255, 255, 0.38);
+  --title-ink: linear-gradient(100deg, #d6246e 0%, #f2603d 45%, #9b3dea 100%);
+  --title-highlight: rgba(255, 255, 255, 0.75);
+  --title-glow: rgba(150, 30, 90, 0.22);
 
   --gap: clamp(12px, 1.6vw, 20px);
   --edge: clamp(16px, 3vw, 32px);
@@ -35,6 +38,9 @@
     --glass-rim: rgba(255, 255, 255, 0.45);
     --glass-shade: rgba(0, 0, 0, 0.4);
     --card-fill: rgba(255, 255, 255, 0.12);
+    --title-ink: linear-gradient(100deg, #ff7aa8 0%, #ffab73 45%, #c497ff 100%);
+    --title-highlight: rgba(255, 255, 255, 0.12);
+    --title-glow: rgba(255, 90, 160, 0.3);
   }
 }
 
@@ -48,7 +54,7 @@ html, body {
 body {
   height: 100dvh;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr);
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: var(--gap);
@@ -131,56 +137,30 @@ svg { width: 1em; height: 1em; display: block; }
   pointer-events: none;
 }
 
-/* ---------- 标题与底部控件 ---------- */
+/* ---------- 标题 ---------- */
 
 .title {
   border-radius: 999px;
-  padding: 0.35em 1.3em 0.45em;
+  /* 字距会在末尾多出一截，左侧略多留白以保持视觉居中 */
+  padding: 0.2em 0.62em 0.26em 0.7em;
   margin-inline: 16px;
+  font-size: clamp(26px, 7vw, 46px);
 }
 
 .title h1 {
   margin: 0;
-  font-family: "ZCOOL KuaiLe", var(--ui);
-  font-weight: 400;
-  font-size: clamp(26px, 5vw, 48px);
-  letter-spacing: 0.04em;
-  line-height: 1.2;
+  font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+  font-weight: 900;
+  font-size: 1em;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
   white-space: nowrap;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 18px var(--glass-shade);
+  background: var(--title-ink);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 var(--title-highlight)) drop-shadow(0 4px 12px var(--title-glow));
 }
-
-.dock {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border-radius: 999px;
-  padding: 6px 18px 6px 6px;
-  font-size: 14px;
-  color: var(--ink-soft);
-}
-
-.dock__btn {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 0;
-  border-radius: 50%;
-  font-size: 18px;
-  color: var(--ink);
-  background: rgba(255, 255, 255, 0.28);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), 0 2px 8px var(--glass-shade);
-  cursor: pointer;
-  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1), background 0.2s;
-}
-
-.dock__btn:hover { background: rgba(255, 255, 255, 0.45); }
-.dock__btn:active { transform: scale(0.88); }
-.dock__btn svg { fill: currentColor; }
-.dock__btn .icon-play,
-.dock__btn[aria-pressed="true"] .icon-pause { display: none; }
-.dock__btn[aria-pressed="true"] .icon-play { display: block; }
 
 /* ---------- 横向无限滚动 ---------- */
 
@@ -305,7 +285,9 @@ svg { width: 1em; height: 1em; display: block; }
   border-radius: 22px;
 }
 
-.viewer__btn {
+.viewer__close {
+  right: var(--edge);
+  top: max(var(--edge), env(safe-area-inset-top));
   position: fixed;
   display: grid;
   place-items: center;
@@ -318,7 +300,7 @@ svg { width: 1em; height: 1em; display: block; }
   transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 
-.viewer__btn svg {
+.viewer__close svg {
   fill: none;
   stroke: currentColor;
   stroke-width: 2.4;
@@ -326,11 +308,8 @@ svg { width: 1em; height: 1em; display: block; }
   stroke-linejoin: round;
 }
 
-.viewer__btn:hover { transform: scale(1.08); }
-.viewer__btn:active { transform: scale(0.9); }
-.viewer__prev  { left: var(--edge);  top: 50%; margin-top: -24px; }
-.viewer__next  { right: var(--edge); top: 50%; margin-top: -24px; }
-.viewer__close { right: var(--edge); top: max(var(--edge), env(safe-area-inset-top)); }
+.viewer__close:hover { transform: scale(1.08); }
+.viewer__close:active { transform: scale(0.9); }
 
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes pop-in  { from { opacity: 0; transform: scale(0.92); } }
@@ -339,12 +318,7 @@ svg { width: 1em; height: 1em; display: block; }
 
 @media (max-width: 640px) {
   :root { --bezel: 4px; }
-  .dock__hint { display: none; }
-  .dock { padding: 6px; }
-  .viewer__prev, .viewer__next { top: auto; bottom: max(var(--edge), env(safe-area-inset-bottom)); margin-top: 0; }
-  .viewer__prev { left: calc(50% - 60px); }
-  .viewer__next { right: calc(50% - 60px); }
-  .viewer__frame img { max-width: 92vw; max-height: 72dvh; }
+  .viewer__frame img { max-width: 92vw; max-height: 78dvh; }
 }
 
 @media (prefers-reduced-motion: reduce) {

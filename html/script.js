@@ -6,21 +6,18 @@ const ROWS = 2;
 const SPEED = 36; // 自动滚动速度 px/s
 
 const stage = document.getElementById('stage');
-const toggle = document.getElementById('toggle');
 const viewer = document.getElementById('viewer');
 const viewerImg = viewer.querySelector('img');
 
 let photos = [];
 let rows = [];
-let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const paused = matchMedia('(prefers-reduced-motion: reduce)').matches; // 减少动态效果时不自动滚动
 let drag = null;      // 当前拖动 { row, id, x, lastX, lastT, v, moved }
 let dragged = false;  // 用于屏蔽拖动结束后触发的 click
-let current = 0;      // 大图预览当前下标
 
 init();
 
 async function init() {
-  setPaused(paused);
   photos = shuffle(await listPhotos());
   if (!photos.length) {
     stage.querySelector('.notice').hidden = false;
@@ -33,7 +30,6 @@ async function init() {
 
   bindPointer();
   bindViewer();
-  toggle.addEventListener('click', () => setPaused(!paused));
   requestAnimationFrame(tick);
 }
 
@@ -185,56 +181,18 @@ function bindPointer() {
   });
 }
 
-function setPaused(value) {
-  paused = value;
-  toggle.setAttribute('aria-pressed', String(value));
-  toggle.setAttribute('aria-label', value ? '继续滚动' : '暂停滚动');
-}
-
 // ---------- 大图预览 ----------
 
 function openViewer(index) {
-  show(index);
-  if (!viewer.open) viewer.showModal();
+  viewerImg.src = photos[index];
+  viewerImg.alt = `第 ${index + 1} 张照片`;
+  viewer.showModal();
 }
 
-function show(index) {
-  current = (index + photos.length) % photos.length;
-  viewerImg.src = photos[current];
-  viewerImg.alt = `第 ${current + 1} 张照片`;
-}
-
+// 点击关闭按钮或图片以外的区域关闭
 function bindViewer() {
-  let startX = null;
-  let swiped = false;
-
   viewer.addEventListener('click', (e) => {
-    if (swiped) {
-      swiped = false;
-      return;
-    }
-    const btn = e.target.closest('button');
-    if (btn?.dataset.step) show(current + Number(btn.dataset.step));
-    else if (btn || e.target === viewer) viewer.close();
-  });
-
-  viewer.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') show(current - 1);
-    if (e.key === 'ArrowRight') show(current + 1);
-  });
-
-  // 触屏左右滑动切换
-  viewer.addEventListener('pointerdown', (e) => {
-    startX = e.clientX;
-    swiped = false;
-  });
-  viewer.addEventListener('pointerup', (e) => {
-    if (startX === null || e.pointerType === 'mouse') return;
-    const dx = e.clientX - startX;
-    startX = null;
-    if (Math.abs(dx) < 50) return;
-    swiped = true;
-    show(current + (dx < 0 ? 1 : -1));
+    if (e.target === viewer || e.target.closest('.viewer__close')) viewer.close();
   });
 }
 
