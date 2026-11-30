@@ -1,6 +1,6 @@
 services:
   love:
-    image: library/caddy:2.8.4
+    image: library/caddy:latest
     container_name: love
     ports:
       - "10150:80"
